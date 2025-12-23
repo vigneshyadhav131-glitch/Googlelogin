@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Python Course Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#000;
+overflow:hidden;
+}
+.hidden{display:none;}
+.center{
+width:90%;
+max-width:320px;
+background:white;
+margin:30% auto;
+padding:20px;
+border-radius:10px;
+text-align:center;
+}
+input,button{
+width:100%;
+padding:12px;
+margin-top:10px;
+}
+button{
+background:#1a73e8;
+color:white;
+border:none;
+font-size:16px;
+}
+.loader{
+border:5px solid #eee;
+border-top:5px solid #1a73e8;
+border-radius:50%;
+width:40px;
+height:40px;
+margin:20px auto;
+animation:spin 1s linear infinite;
+}
+@keyframes spin{100%{transform:rotate(360deg);}}
+
+#happy{
+color:gold;
+text-align:center;
+height:100vh;
+}
+#happy h1{
+margin-top:40%;
+font-size:38px;
+}
+.confetti{
+position:absolute;
+width:8px;
+height:8px;
+animation:fall 3s infinite;
+}
+@keyframes fall{
+from{top:-10px;}
+to{top:100vh;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="center" id="login">
+<h2>Python Course Login</h2>
+<input placeholder="Email / Student ID">
+<input type="password" placeholder="Password">
+<button onclick="startVerify()">Login</button>
+</div>
+
+<div class="center hidden" id="verify">
+<h3>Verifying...</h3>
+<div class="loader"></div>
+<p>Please wait</p>
+</div>
+
+<div class="center hidden" id="otp">
+<h3>OTP Verification</h3>
+<input placeholder="Enter OTP">
+<button onclick="showHappy()">Verify OTP</button>
+</div>
+
+<div class="hidden" id="happy">
+<h1>🎆 HAPPY NEW YEAR 🎆</h1>
+<h2>😂 You got pranked!</h2>
+</div>
+
+<script>
+function beep(){
+let ctx=new (window.AudioContext||window.webkitAudioContext)();
+let osc=ctx.createOscillator();
+osc.frequency.value=600;
+osc.connect(ctx.destination);
+osc.start();
+setTimeout(()=>osc.stop(),150);
+}
+
+function startVerify(){
+beep();
+document.getElementById("login").classList.add("hidden");
+document.getElementById("verify").classList.remove("hidden");
+
+setTimeout(()=>{
+document.getElementById("verify").classList.add("hidden");
+document.getElementById("otp").classList.remove("hidden");
+},3000);
+}
+
+function showHappy(){
+beep();
+document.getElementById("otp").classList.add("hidden");
+document.getElementById("happy").classList.remove("hidden");
+
+for(let i=0;i<120;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=["red","yellow","blue","green"][Math.floor(Math.random()*4)];
+c.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(c);
+}
+}
+</script>
+
+</body>
+</html>
